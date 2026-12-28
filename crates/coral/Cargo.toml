@@ -1,0 +1,37 @@
+[package]
+name = "reef-coral"
+description = "What the programs of Reef share: theme, motion, widgets, files and thumbnails"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "coral"
+
+[features]
+# the hand that walks through windows in the tests of the apps
+test-support = ["gpui/test-support"]
+
+[dependencies]
+anyhow.workspace = true
+async-channel.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+image = { workspace = true, features = ["webp", "gif", "bmp", "tiff", "ico", "hdr", "qoi", "tga", "pnm"] }
+include_dir.workspace = true
+jiff.workspace = true
+libc.workspace = true
+md-5.workspace = true
+notify.workspace = true
+percent-encoding.workspace = true
+png.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-segmentation.workspace = true
+xattr.workspace = true
+
+[dev-dependencies]
+gpui = { workspace = true, features = ["test-support"] }
