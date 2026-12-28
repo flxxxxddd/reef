@@ -569,9 +569,16 @@ impl Files {
             }
         })
         .ok();
-        for p in ["/dev/disk/by-uuid", "/run/media"] {
-            if let Some(w) = &mut dw {
-                w.watch(Path::new(p), notify::RecursiveMode::Recursive).ok();
+        // only the folders of the mounts, never what is in them: a whole disk there takes seconds to walk
+        let media = Path::new("/run/media");
+        let mine = std::env::var_os("USER").map(|u| media.join(u));
+        for p in [
+            Some(Path::new("/dev/disk/by-uuid")),
+            Some(media),
+            mine.as_deref(),
+        ] {
+            if let (Some(w), Some(p)) = (&mut dw, p) {
+                w.watch(p, notify::RecursiveMode::NonRecursive).ok();
             }
         }
         if let Some(w) = &mut dw {

@@ -28,3 +28,7 @@ For those who used the programs before Reef:
 - Cove works with `yay` as well as `paru`, and on systems that have flatpak but no pacman.
 - Siren takes subtitles in the language of the system, then English. Copied settings keep Russian first.
 - The sample text of Scrimshaw is an English pangram; type your own to see other letters.
+
+### Fixed
+
+- Burrow opens at once when a whole disk is mounted under `/run/media`: it watched every folder on it before.
