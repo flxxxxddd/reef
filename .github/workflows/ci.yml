@@ -1,0 +1,67 @@
+# the same checks as .gitlab-ci.yml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm --needed git rust desktop-file-utils
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: cargo fmt --all --check
+      - run: desktop-file-validate packaging/applications/*.desktop
+      - run: scripts/check-commits.sh
+
+  clippy:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm --needed git
+      - uses: actions/checkout@v4
+      - run: scripts/ci-packages.sh
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  test:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm --needed git
+      - uses: actions/checkout@v4
+      - run: scripts/ci-packages.sh
+      - uses: Swatinem/rust-cache@v2
+      - run: scripts/test.sh
+
+  build:
+    needs: [format, clippy, test]
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm --needed git
+      - uses: actions/checkout@v4
+      - run: scripts/ci-packages.sh
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked
+      - run: scripts/install.sh install --prefix /usr --destdir "$PWD/dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reef-x86_64
+          path: dist
