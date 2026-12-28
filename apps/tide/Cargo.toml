@@ -1,0 +1,19 @@
+[package]
+name = "reef-tide"
+description = "Clock, alarms, timer and stopwatch"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+coral.workspace = true
+gpui.workspace = true
+jiff.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+coral = { workspace = true, features = ["test-support"] }
+gpui = { workspace = true, features = ["test-support"] }
