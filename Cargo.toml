@@ -1,0 +1,93 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/flxxxxddd/reef"
+publish = false
+
+[workspace.dependencies]
+coral = { package = "reef-coral", path = "crates/coral" }
+anchor = { package = "reef-anchor", path = "crates/anchor" }
+
+anyhow = "1.0.105"
+async-channel = "2.5.0"
+futures = "0.3.34"
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["wayland"] }
+ignore = "0.4.35"
+include_dir = "0.7.4"
+jiff = "1.1.1"
+libc = "0.2.192"
+md-5 = "0.11.0"
+memchr = "2.8.4"
+notify = "9.0.1"
+percent-encoding = "2.3.2"
+png = "0.18"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+syntect = { version = "5.3.0", default-features = false, features = ["default-fancy"] }
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
+unicode-segmentation = "1.14.0"
+wl-clipboard-rs = "0.9.5"
+xattr = "1.7.0"
+zbus = "6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[profile.release]
+opt-level = 3
+# slow to build, and a quarter smaller
+lto = "fat"
+codegen-units = 1
+strip = true
+# a picture that breaks its decoder must not take the window along: thumbs.rs catches it
+panic = "unwind"
+
+# talk with the bus, the compositor and readers of the screen, and shaders that are compiled once: small is enough.
+# what decodes pictures and what draws stays fast
+[profile.release.package]
+zbus.opt-level = "s"
+zvariant.opt-level = "s"
+zvariant_utils.opt-level = "s"
+zbus_names.opt-level = "s"
+zgvariant.opt-level = "s"
+oo7.opt-level = "s"
+ashpd.opt-level = "s"
+notify-rust.opt-level = "s"
+accesskit.opt-level = "s"
+accesskit_unix.opt-level = "s"
+accesskit_consumer.opt-level = "s"
+accesskit_atspi_common.opt-level = "s"
+atspi.opt-level = "s"
+atspi-common.opt-level = "s"
+atspi-proxies.opt-level = "s"
+wayland-client.opt-level = "s"
+wayland-backend.opt-level = "s"
+wayland-protocols.opt-level = "s"
+wayland-protocols-plasma.opt-level = "s"
+wayland-protocols-wlr.opt-level = "s"
+serde_json.opt-level = "s"
+quick-xml.opt-level = "s"
+jiff.opt-level = "s"
+notify.opt-level = "s"
+wl-clipboard-rs.opt-level = "s"
+two-face.opt-level = "s"
+plist.opt-level = "s"
+async-io.opt-level = "s"
+async-executor.opt-level = "s"
+zeroize.opt-level = "s"
+aes.opt-level = "s"
+num-bigint-dig.opt-level = "s"
+rand.opt-level = "s"
+naga.opt-level = "s"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3

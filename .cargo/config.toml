@@ -1,0 +1,3 @@
+# addresses are stored packed: every program is about a megabyte smaller
+[target.'cfg(target_os = "linux")']
+rustflags = ["-C", "link-arg=-Wl,-z,pack-relative-relocs"]
