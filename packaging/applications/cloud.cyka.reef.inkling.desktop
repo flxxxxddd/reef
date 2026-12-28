@@ -3,17 +3,23 @@ Type=Application
 Name=Inkling
 GenericName=Notes
 GenericName[ru]=Заметки
-Comment=Short notes in files of markdown
-Comment[ru]=Быстрые заметки в файлах markdown
-Exec=reef-inkling
+Comment=Notes in files of markdown, with links between them
+Comment[ru]=Заметки в файлах markdown со ссылками между ними
+Exec=reef-inkling %f
+MimeType=text/markdown;
 Icon=cloud.cyka.reef.inkling
 Categories=Office;TextTools;
 Keywords=note;markdown;todo;заметка;записать;список;
 StartupNotify=false
 StartupWMClass=cloud.cyka.reef.inkling
-Actions=new;
+Actions=new;graph;
 
 [Desktop Action new]
 Name=New note
 Name[ru]=Новая заметка
 Exec=reef-inkling --new
+
+[Desktop Action graph]
+Name=Graph
+Name[ru]=Граф
+Exec=reef-inkling --graph

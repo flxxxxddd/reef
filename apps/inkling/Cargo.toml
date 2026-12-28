@@ -14,6 +14,8 @@ gpui.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 jiff.workspace = true
+percent-encoding.workspace = true
+rhai.workspace = true
 
 [dev-dependencies]
 coral = { workspace = true, features = ["test-support"] }

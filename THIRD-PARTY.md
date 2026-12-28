@@ -20,11 +20,11 @@ Unicode-3.0. GPUI, which draws the windows, is under Apache-2.0.
 
 These are not in that group:
 
-- `option-ext` is under MPL-2.0. It is used unchanged; its source is on
-  [crates.io](https://crates.io/crates/option-ext).
+- `option-ext` and `smartstring` (by way of `rhai`) are under MPL-2.0. They are used unchanged; their sources are on
+  [crates.io](https://crates.io/crates/option-ext) ([smartstring](https://crates.io/crates/smartstring)).
 - `cbindgen` (MPL-2.0) is a tool of the build, and `dwrote` (MPL-2.0) belongs to Windows. Neither ends up in a program
   for Linux.
-- `notify` is under CC0-1.0, `xxhash-rust` under BSL-1.0.
+- `notify` and `tiny-keccak` are under CC0-1.0, `xxhash-rust` under BSL-1.0.
 
 Whoever hands out binaries has to pass the notices of the crates along.
 [cargo-about](https://github.com/EmbarkStudios/cargo-about) can collect them.

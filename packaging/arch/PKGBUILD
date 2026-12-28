@@ -27,6 +27,7 @@ optdepends=(
     'jq: updates in Cove'
     'flatpak: Flathub in Cove'
     'paru: the AUR in Cove'
+    'git: other machines and earlier versions in Inkling'
     'yt-dlp: addresses in Siren'
     'xdg-desktop-portal: open and save dialogs by Burrow'
 )
