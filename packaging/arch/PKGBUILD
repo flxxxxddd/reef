@@ -14,6 +14,8 @@ optdepends=(
     'libarchive: epub and archives'
     '7zip: more archives'
     'imagemagick: more formats of pictures'
+    'libheif: avif and heic in Pearl, by imagemagick'
+    'libjxl: jxl in Pearl, by imagemagick'
     'librsvg: small pictures of svg'
     'exiv2: what the camera wrote down'
     'udisks2: disks in Burrow and Ballast'

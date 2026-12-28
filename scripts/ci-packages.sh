@@ -3,5 +3,5 @@
 set -euo pipefail
 pacman -Syu --noconfirm --needed \
     base-devel git rust pkgconf wayland libxkbcommon fontconfig freetype2 mpv \
-    ffmpeg poppler imagemagick librsvg libarchive 7zip exiv2 python libqalculate jq expac \
+    ffmpeg poppler imagemagick libheif libjxl librsvg libarchive 7zip exiv2 python libqalculate jq expac \
     ttf-jetbrains-mono-nerd noto-fonts desktop-file-utils

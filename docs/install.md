@@ -13,7 +13,7 @@ To run, each program looks for the tools below. When one is missing, only what d
 |:--|:--|:--|
 | all | a font such as Inter, Noto Sans or DejaVu Sans | `ffmpeg`, `poppler`, `imagemagick`, `librsvg` for small pictures of files |
 | Burrow | | `libarchive` (`bsdtar`) and `7zip` for archives, `udisks2` for disks, `gvfs` for servers and phones, `wl-clipboard` |
-| Pearl | | `imagemagick` for other formats, `exiv2` for what the camera wrote down |
+| Pearl | | `imagemagick` for other formats, with `libheif` for avif and `libjxl` for jxl; `exiv2` for what the camera wrote down |
 | Siren | `libmpv` | `ffmpeg` for the picture and the wave of a song, `yt-dlp` for addresses |
 | Logbook | `poppler` for pdf, `libarchive` for epub | |
 | Ballast | `python` 3, `udisks2` | `btrfs-progs`, `snapper`, `pacman` |
@@ -29,7 +29,7 @@ On Arch Linux:
 
 ```sh
 sudo pacman -S --needed rust just pkgconf wayland libxkbcommon fontconfig freetype2 mpv \
-    ffmpeg poppler imagemagick librsvg libarchive 7zip udisks2 gvfs wl-clipboard exiv2 python libqalculate jq expac
+    ffmpeg poppler imagemagick libheif libjxl librsvg libarchive 7zip udisks2 gvfs wl-clipboard exiv2 python libqalculate jq expac
 ```
 
 Reef is developed and used on Arch-based systems. On other distributions it should build with the same libraries, but
