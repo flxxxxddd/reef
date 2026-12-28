@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Scrimshaw
+GenericName=Fonts
+GenericName[ru]=Шрифты
+Comment=Look at fonts, install and remove them
+Comment[ru]=Просмотр, установка и удаление шрифтов
+Exec=reef-scrimshaw %f
+Icon=cloud.cyka.reef.scrimshaw
+Categories=Utility;Viewer;
+Keywords=font;typeface;шрифт;
+MimeType=font/ttf;font/otf;font/woff;font/woff2;font/collection;application/x-font-ttf;application/x-font-otf;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.scrimshaw

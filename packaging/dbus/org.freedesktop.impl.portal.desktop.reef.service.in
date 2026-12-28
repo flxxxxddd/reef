@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.reef
+Exec=@BINDIR@/reef-burrow --daemon
+SystemdService=reef-burrow.service

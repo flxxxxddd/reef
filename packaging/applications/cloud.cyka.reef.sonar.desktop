@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Sonar
+GenericName=System monitor
+GenericName[ru]=Монитор системы
+Comment=What runs and how hard the computer works
+Comment[ru]=Процессы, нагрузка, автозапуск и службы
+Exec=reef-sonar
+Icon=cloud.cyka.reef.sonar
+Categories=System;Monitor;
+Keywords=monitor;process;task;cpu;memory;kill;процесс;диспетчер;задач;нагрузка;память;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.sonar

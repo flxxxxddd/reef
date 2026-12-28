@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Periscope
+GenericName=Camera
+GenericName[ru]=Камера
+Comment=Pictures and films from the camera
+Comment[ru]=Фото и видео с камеры
+Exec=reef-periscope
+Icon=cloud.cyka.reef.periscope
+Categories=AudioVideo;Video;Recorder;
+Keywords=webcam;photo;камера;вебка;снимок;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.periscope

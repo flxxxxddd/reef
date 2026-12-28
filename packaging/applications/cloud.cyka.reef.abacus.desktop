@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Abacus
+GenericName=Calculator
+GenericName[ru]=Калькулятор
+Comment=Numbers, units and money
+Comment[ru]=Числа, единицы и валюты
+Exec=reef-abacus
+Icon=cloud.cyka.reef.abacus
+Categories=Utility;Calculator;
+Keywords=calc;convert;money;считать;валюта;калькулятор;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.abacus

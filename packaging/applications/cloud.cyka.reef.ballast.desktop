@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Ballast
+GenericName=Disks
+GenericName[ru]=Диски
+Comment=What takes the room, cleaning, disks and snapshots
+Comment[ru]=Занятое место, очистка, диски и снимки
+Exec=reef-ballast
+Icon=cloud.cyka.reef.ballast
+Categories=System;Filesystem;
+Keywords=disk;space;clean;snapshot;место;диск;очистка;снимок;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.ballast

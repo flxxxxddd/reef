@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Logbook
+GenericName=Books
+GenericName[ru]=Книги
+Comment=Read pdf, epub and fb2
+Comment[ru]=Чтение pdf, epub и fb2
+Exec=reef-logbook %F
+Icon=cloud.cyka.reef.logbook
+Categories=Office;Viewer;
+Keywords=pdf;book;read;книга;документ;читать;
+MimeType=application/pdf;application/x-pdf;application/epub+zip;application/x-fictionbook+xml;application/x-zip-compressed-fb2;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.logbook

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Tide
+GenericName=Clock
+GenericName[ru]=Часы
+Comment=Cities, alarms, a timer and a stopwatch
+Comment[ru]=Города, будильники, таймер и секундомер
+Exec=reef-tide
+Icon=cloud.cyka.reef.tide
+Categories=Utility;Clock;
+Keywords=alarm;timer;stopwatch;будильник;таймер;секундомер;часы;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.tide

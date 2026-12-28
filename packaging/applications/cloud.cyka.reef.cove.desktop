@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Cove
+GenericName=Software
+GenericName[ru]=Программы
+Comment=Find, install, update and remove programs
+Comment[ru]=Поиск, установка, обновление и удаление программ
+Exec=reef-cove
+Icon=cloud.cyka.reef.cove
+Categories=System;PackageManager;
+Keywords=install;package;update;store;магазин;установить;обновление;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.cove

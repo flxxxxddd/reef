@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f7fb8"/>
+      <stop offset="1" stop-color="#1b4f86"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#sea)"/>
+  <path d="M4 44c7-5 13-5 19 0s12 5 19 0 12-5 18-1v2a15 15 0 0 1-15 15H19A15 15 0 0 1 4 45z" fill="#fff" fill-opacity=".1"/>
+  <!-- the mark is an icon of Tabler, MIT -->
+  <g transform="translate(15.2 15.2) scale(1.4)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2" />
+  </g>
+</svg>

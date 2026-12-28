@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=cloud.cyka.reef.Burrow
+Exec=@BINDIR@/reef-burrow --daemon
+SystemdService=reef-burrow.service

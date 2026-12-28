@@ -1,0 +1,15 @@
+[Unit]
+Description=Burrow, the file manager and the open and save dialogs
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=cloud.cyka.reef.Burrow
+ExecStart=@BINDIR@/reef-burrow --daemon
+# programs that were opened from it stay when it goes
+KillMode=process
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

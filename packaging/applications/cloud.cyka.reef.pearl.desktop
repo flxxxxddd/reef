@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Pearl
+GenericName=Photos
+GenericName[ru]=Фото
+Comment=Look at pictures, crop them and draw on them
+Comment[ru]=Просмотр картинок, обрезка и пометки
+Exec=reef-pearl %F
+Icon=cloud.cyka.reef.pearl
+Categories=Graphics;Viewer;Photography;
+Keywords=image;picture;viewer;crop;картинка;изображение;снимок;
+MimeType=image/png;image/jpeg;image/webp;image/gif;image/bmp;image/tiff;image/avif;image/heic;image/heif;image/jxl;image/svg+xml;image/x-icon;image/vnd.microsoft.icon;image/qoi;image/x-tga;image/vnd.radiance;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.pearl
