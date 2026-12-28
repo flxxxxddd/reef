@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Reef">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6f8f"/>
+      <stop offset=".55" stop-color="#134a6b"/>
+      <stop offset="1" stop-color="#0c2a45"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a86"/>
+      <stop offset="1" stop-color="#d9566b"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="340" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="340" fill="url(#sea)"/>
+    <path d="M250 0h90l-120 340H60zM520 0h60l-40 340H400zM800 0h110l90 340H840z" fill="url(#ray)"/>
+    <path d="M0 292c120-34 230-30 340-8s240 26 380 0 300-34 480 4v52H0z" fill="#0a2238"/>
+
+    <!-- corals -->
+    <g fill="none" stroke="url(#coral)" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="15" d="M150 306V196M150 262c-34-4-46-24-46-56M150 236c30-4 42-22 42-50M104 226c-16-4-24-14-24-30M192 206c16-2 24-12 24-28M150 202c-2-20-10-30-20-38"/>
+      <path stroke-width="13" d="M1052 304V204M1052 268c30-4 42-22 42-52M1052 240c-28-4-38-22-38-46M1094 234c16-2 24-14 24-30M1052 208c4-18 10-26 20-34"/>
+    </g>
+    <g fill="none" stroke="#4fb8a8" stroke-width="9" stroke-linecap="round">
+      <path d="M268 306c-14-28 12-42 0-70s10-36 4-58M302 308c12-22-8-34 2-58s-6-28-2-44"/>
+      <path d="M940 304c14-26-10-40 2-66s-8-32-2-52M972 306c-10-20 8-32 0-52"/>
+    </g>
+
+    <!-- r e e f -->
+    <g fill="none" stroke="#fdf3ee" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M414 226V130M414 170c4-26 24-42 52-40"/>
+      <path d="M502 180h92a46 48 0 1 0-14 34"/>
+      <path d="M640 180h92a46 48 0 1 0-14 34"/>
+      <path d="M784 226V120c0-28 16-42 44-38M760 136h62"/>
+    </g>
+
+    <!-- fish and air -->
+    <g fill="#ffd28a">
+      <path d="M884 112c16-16 44-16 60 0-16 16-44 16-60 0zM946 112l18-12v24z"/>
+      <path d="M352 82c11-11 31-11 42 0-11 11-31 11-42 0zM351 82l-13-9v18z"/>
+    </g>
+    <g fill="#134a6b"><circle cx="897" cy="109" r="3"/><circle cx="384" cy="80" r="2.300"/></g>
+    <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3">
+      <circle cx="226" cy="112" r="8"/><circle cx="244" cy="82" r="5"/><circle cx="1010" cy="128" r="7"/><circle cx="1026" cy="96" r="4"/><circle cx="232" cy="54" r="3"/>
+    </g>
+  </g>
+</svg>
