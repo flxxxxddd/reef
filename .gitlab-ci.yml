@@ -50,9 +50,7 @@ build:
     CARGO_PROFILE_RELEASE_LTO: thin
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
     CARGO_BUILD_JOBS: "2"
+  # no artifact: twelve programs are more than the 100 MB the server takes, .github has one
   script:
     - cargo build --release --locked
     - scripts/install.sh install --prefix /usr --destdir "$CI_PROJECT_DIR/dist"
-  artifacts:
-    paths: [dist]
-    expire_in: 1 week
