@@ -1,0 +1,19 @@
+[package]
+name = "reef-anchor"
+description = "Disks, services, autostart and package updates of the system, for the programs of Reef"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "anchor"
+
+[dependencies]
+coral.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+coral = { workspace = true, features = ["test-support"] }
