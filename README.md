@@ -23,7 +23,7 @@ desktop, and one small file changes the colours of all of them. None of them nee
 | <img src="packaging/icons/cloud.cyka.reef.ballast.svg" width="36" alt=""> | [**Ballast**](apps/ballast) | Disks | a map of what takes the room, cleaning, formatting, snapshots |
 | <img src="packaging/icons/cloud.cyka.reef.sonar.svg" width="36" alt=""> | [**Sonar**](apps/sonar) | System monitor | programs, load, autostart and services |
 | <img src="packaging/icons/cloud.cyka.reef.cove.svg" width="36" alt=""> | [**Cove**](apps/cove) | Software | pacman, the AUR and Flathub in one place |
-| <img src="packaging/icons/cloud.cyka.reef.inkling.svg" width="36" alt=""> | [**Inkling**](apps/inkling) | Notes | short notes in plain markdown files |
+| <img src="packaging/icons/cloud.cyka.reef.inkling.svg" width="36" alt=""> | [**Inkling**](apps/inkling) | Notes | markdown notes with links, a graph, plugins and sync |
 | <img src="packaging/icons/cloud.cyka.reef.abacus.svg" width="36" alt=""> | [**Abacus**](apps/abacus) | Calculator | numbers, units and money: `100 usd to eur` |
 | <img src="packaging/icons/cloud.cyka.reef.tide.svg" width="36" alt=""> | [**Tide**](apps/tide) | Clock | cities, alarms, a timer and a stopwatch |
 | <img src="packaging/icons/cloud.cyka.reef.periscope.svg" width="36" alt=""> | [**Periscope**](apps/periscope) | Camera | pictures and films |
@@ -77,6 +77,7 @@ It takes Rust 1.95 or newer.
 | [Theming](docs/theming.md) | colours, corners, fonts, and how a desktop shell can set them |
 | [Architecture](docs/architecture.md) | the crates and how a program is put together |
 | [Adding an app](docs/adding-an-app.md) | from an empty folder to the menu |
+| [Plugins for Inkling](docs/inkling-plugins.md) | what a script can read and what it can want |
 | [Contributing](CONTRIBUTING.md) | how to check a change, rules for code and commits |
 | [Changelog](CHANGELOG.md) | what is new |
 

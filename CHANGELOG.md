@@ -11,6 +11,7 @@ The first version of Reef. The programs were a part of the author's dotfiles bef
 
 - Twelve programs: Burrow (files), Pearl (photos), Siren (player), Logbook (books), Ballast (disks), Sonar (system
   monitor), Cove (software), Inkling (notes), Abacus (calculator), Tide (clock), Periscope (camera) and Scrimshaw (fonts).
+- Inkling has links between notes, a graph, tags, plugins, and keeps notes in step with other machines by git.
 - Two libraries: `coral` for what all of them share, `anchor` for those that manage the system.
 - Light and dark colours of their own that follow the desktop, and `~/.config/reef/theme.json` to change them.
 - Windows can be resized by their edges on desktops that leave this to the program.

@@ -19,7 +19,7 @@ To run, each program looks for the tools below. When one is missing, only what d
 | Ballast | `python` 3, `udisks2` | `btrfs-progs`, `snapper`, `pacman` |
 | Sonar | `python` 3, `systemd` | `nvidia-smi` |
 | Cove | `pacman` or `flatpak` | `paru` or `yay` for the AUR, `expac`, `curl`, `jq` |
-| Inkling | | |
+| Inkling | | `git` for other machines, earlier versions and plugins from an address |
 | Abacus | `libqalculate` (`qalc`) | |
 | Tide | `systemd`, which keeps alarms and timers | `pw-play` or `paplay` for the sound |
 | Periscope | `ffmpeg` | |
@@ -28,7 +28,7 @@ To run, each program looks for the tools below. When one is missing, only what d
 On Arch Linux:
 
 ```sh
-sudo pacman -S --needed rust just pkgconf wayland libxkbcommon fontconfig freetype2 mpv \
+sudo pacman -S --needed git rust just pkgconf wayland libxkbcommon fontconfig freetype2 mpv \
     ffmpeg poppler imagemagick libheif libjxl librsvg libarchive 7zip udisks2 gvfs wl-clipboard exiv2 python libqalculate jq expac
 ```
 
