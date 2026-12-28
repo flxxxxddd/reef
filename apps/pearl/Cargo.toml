@@ -1,0 +1,22 @@
+[package]
+name = "reef-pearl"
+description = "Photo viewer with cropping and drawing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-channel.workspace = true
+coral.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+image = { workspace = true, features = ["webp", "gif", "bmp", "tiff", "ico", "hdr", "qoi", "tga", "pnm"] }
+notify.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+coral = { workspace = true, features = ["test-support"] }
+gpui = { workspace = true, features = ["test-support"] }
