@@ -10,6 +10,10 @@ use crate::theme::{Theme, mix};
 pub enum AreaEvent {
     Changed,
     Leave,
+    /// ctrl and a click, or ctrl and enter: what stands at this place is wanted
+    Follow(usize),
+    /// a picture from the clipboard
+    Picture(Image),
 }
 
 struct Row {
@@ -165,6 +169,33 @@ fn dress(l: &str, t: &Theme, font: &Font) -> (f32, f32, Vec<TextRun>) {
             plain = i;
             continue;
         }
+        // [[another note]] or [[a note|by another name]]
+        if r.starts_with("[[")
+            && let Some(z) = r.find("]]").filter(|z| *z > 2 && !r[2..*z].contains('['))
+        {
+            flush(&mut v, plain, i);
+            let name = r[2..z].rfind('|').map_or(2, |b| b + 3);
+            v.push(run(name, &f, quiet, None, false));
+            v.push(run(z - name, &f, t.accent, None, cut));
+            v.push(run(2, &f, quiet, None, false));
+            i += z + 2;
+            plain = i;
+            continue;
+        }
+        // #tag, but not #12 and not the middle of a word
+        if r.starts_with('#') && l[..i].chars().next_back().is_none_or(char::is_whitespace) {
+            let n = r[1..]
+                .find(|c: char| !(c.is_alphanumeric() || matches!(c, '_' | '-' | '/')))
+                .unwrap_or(r.len() - 1);
+            if r[1..1 + n].chars().any(|c| !c.is_ascii_digit()) {
+                flush(&mut v, plain, i);
+                let tag = mix(t.accent, t.fg, 0.2);
+                v.push(run(n + 1, &f, tag, Some(t.accent.alpha(0.1)), cut));
+                i += n + 1;
+                plain = i;
+                continue;
+            }
+        }
         if r.starts_with('[')
             && let Some(m) = r.find("](")
             && let Some(z) = r[m..].find(')')
@@ -276,7 +307,48 @@ impl Area {
         self.go(self.text.len(), false, cx)
     }
 
-    fn cursor(&self) -> usize {
+    /// the place of writing on the screen
+    pub fn caret(&self) -> Option<Bounds<Pixels>> {
+        let (p, h) = self.place(self.cursor())?;
+        Some(Bounds::new(self.bounds?.origin + p, size(px(2.), h)))
+    }
+    pub fn picked(&self) -> &str {
+        &self.text[self.sel.clone()]
+    }
+    /// over what is picked, or where one writes
+    pub fn insert(&mut self, t: &str, cx: &mut Context<Self>) {
+        self.put(self.sel.clone(), t, cx)
+    }
+    pub fn change(&mut self, r: Range<usize>, t: &str, cx: &mut Context<Self>) {
+        self.put(r, t, cx)
+    }
+    /// all of it anew, and it can be taken back; one writes on at the same place
+    pub fn replace(&mut self, t: &str, cx: &mut Context<Self>) {
+        if t == self.text {
+            return;
+        }
+        let at = self.cursor();
+        self.put(0..self.text.len(), t, cx);
+        let at = (0..=at.min(t.len()))
+            .rev()
+            .find(|i| t.is_char_boundary(*i))
+            .unwrap_or(0);
+        (self.sel, self.show) = (at..at, false)
+    }
+    /// to the beginning of a line, counted from 0
+    pub fn to_line(&mut self, n: usize, cx: &mut Context<Self>) {
+        let at = match n.checked_sub(1) {
+            None => 0,
+            Some(n) => self
+                .text
+                .match_indices('\n')
+                .nth(n)
+                .map_or(self.text.len(), |x| x.0 + 1),
+        };
+        self.go(at, false, cx)
+    }
+
+    pub fn cursor(&self) -> usize {
         if self.back {
             self.sel.start
         } else {
@@ -454,6 +526,7 @@ impl Area {
             self.goal = None
         }
         match k {
+            "enter" if ctrl => cx.emit(AreaEvent::Follow(c)),
             "enter" => {
                 let l = self.line(c);
                 match goes_on(&self.text[l.start..c]) {
@@ -554,8 +627,16 @@ impl Area {
                 }
             }
             "v" if ctrl => {
-                if let Some(t) = cx.read_from_clipboard().and_then(|i| i.text()) {
+                let Some(got) = cx.read_from_clipboard() else {
+                    return;
+                };
+                if let Some(t) = got.text() {
                     self.put(self.sel.clone(), &t.replace("\r\n", "\n"), cx)
+                } else if let Some(p) = got.into_entries().find_map(|e| match e {
+                    ClipboardEntry::Image(p) => Some(p),
+                    _ => None,
+                }) {
+                    cx.emit(AreaEvent::Picture(p))
                 }
             }
             "z" if ctrl && !shift => {
@@ -890,6 +971,11 @@ impl Render for Area {
                     cx.stop_propagation();
                     let i = s.under(e.position);
                     s.goal = None;
+                    if e.modifiers.control && e.click_count == 1 {
+                        s.go(i, false, cx);
+                        cx.emit(AreaEvent::Follow(i));
+                        return;
+                    }
                     match e.click_count {
                         1 => {
                             if !e.modifiers.shift && s.tick(i, cx) {
@@ -962,6 +1048,9 @@ mod tests {
             "- [я] x",
             "- [ю",
             "текст _курсив_ [a](b",
+            "[[Кит]] и [[a|имя]] [[",
+            "[[]] [[|]] #тег/два #12 #",
+            "# [[x]] #y",
         ] {
             let (_, _, r) = dress(l, &t, &font("Vela Sans"));
             assert_eq!(r.iter().map(|r| r.len).sum::<usize>(), l.len(), "{l}");
