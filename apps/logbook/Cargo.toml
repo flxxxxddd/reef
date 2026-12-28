@@ -1,0 +1,20 @@
+[package]
+name = "reef-logbook"
+description = "Reader for PDF, EPUB and FB2"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+coral.workspace = true
+gpui.workspace = true
+serde.workspace = true
+image.workspace = true
+jiff.workspace = true
+
+[dev-dependencies]
+coral = { workspace = true, features = ["test-support"] }
+gpui = { workspace = true, features = ["test-support"] }
