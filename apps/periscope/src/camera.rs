@@ -731,9 +731,9 @@ impl Render for Camera {
                     .child(see),
             )
             .child(low);
-        let head = vec![
-            space(),
-            tabs(
+        let head = Header::Tabs {
+            left: vec![],
+            tabs: tabs(
                 "kind",
                 &["picture", "film"],
                 self.film as usize,
@@ -745,10 +745,9 @@ impl Render for Camera {
                         s.film = i == 1
                     }
                 },
-            )
-            .into_any_element(),
-            space(),
-        ];
+            ),
+            right: vec![],
+        };
         frame(self, Self::TITLE, head, body, window, &t, cx)
     }
 }

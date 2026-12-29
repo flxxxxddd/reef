@@ -2046,24 +2046,23 @@ impl Render for Store {
                 .on_click(cx.listener(|s, _, _, cx| s.back_to_hub(cx)))
                 .into_any_element()
         });
-        let mut head: Vec<AnyElement> = back.into_iter().collect();
-        head.extend([
-            space(),
-            tabs("tab", &TABS, self.tab, 88., &t, cx, |s, i, _, cx| {
+        let head = Header::Tabs {
+            left: back.into_iter().collect(),
+            tabs: tabs("tab", &TABS, self.tab, 88., &t, cx, |s, i, _, cx| {
                 s.go(i, cx)
-            })
-            .into_any_element(),
-            space(),
-            div()
-                .w(px(230.))
-                .child(
-                    field(&t)
-                        .h(px(34.))
-                        .child(icon("search", 15., t.muted))
-                        .child(self.find.clone()),
-                )
-                .into_any_element(),
-        ]);
+            }),
+            right: vec![
+                div()
+                    .w(px(230.))
+                    .child(
+                        field(&t)
+                            .h(px(34.))
+                            .child(icon("search", 15., t.muted))
+                            .child(self.find.clone()),
+                    )
+                    .into_any_element(),
+            ],
+        };
         frame(self, Self::TITLE, head, body, window, &t, cx)
     }
 }

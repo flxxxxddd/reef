@@ -176,11 +176,27 @@ pub fn begin<V: Win>(s: &mut V, window: &mut Window, cx: &mut Context<V>) -> The
     t
 }
 
+/// Keep the tab strip centered on the window, not in the gap between unequal controls.
+pub enum Header {
+    Plain(Vec<AnyElement>),
+    Tabs {
+        left: Vec<AnyElement>,
+        tabs: Div,
+        right: Vec<AnyElement>,
+    },
+}
+
+impl From<Vec<AnyElement>> for Header {
+    fn from(items: Vec<AnyElement>) -> Self {
+        Self::Plain(items)
+    }
+}
+
 /// the window: the head with what the program puts into it, the body, and everything that lies above
 pub fn frame<V: Win>(
     s: &mut V,
     title: impl Into<SharedString>,
-    head: Vec<AnyElement>,
+    head: impl Into<Header>,
     body: impl IntoElement,
     window: &mut Window,
     t: &Theme,
@@ -192,24 +208,28 @@ pub fn frame<V: Win>(
         .h(px(52.))
         .flex_none()
         .w_full()
-        .pl(px(18.))
-        .pr(px(12.))
+        .px(px(12.))
         .flex()
         .items_center()
         .gap(px(5.))
-        .on_mouse_down(MouseButton::Left, |_, w, _| w.start_window_move())
-        .child(icon(V::ICON, 18., t.accent))
-        .child(
-            one(title)
-                .ml(px(6.))
-                .mr(px(10.))
-                .text_size(px(14.))
-                .font_weight(FontWeight::BOLD),
-        )
-        .children(head)
-        .child(
-            round("close", "x", 34., false, t).on_click(cx.listener(|s, _, w, cx| s.shut(w, cx))),
-        );
+        .on_mouse_down(MouseButton::Left, |_, w, _| w.start_window_move());
+    let mark = div().ml(px(6.)).child(icon(V::ICON, 18., t.accent));
+    let name = one(title)
+        .ml(px(6.))
+        .mr(px(10.))
+        .text_size(px(14.))
+        .font_weight(FontWeight::BOLD);
+    let close =
+        round("close", "x", 34., false, t).on_click(cx.listener(|s, _, w, cx| s.shut(w, cx)));
+    let bar = match head.into() {
+        Header::Plain(items) => bar.child(mark).child(name).children(items).child(close),
+        Header::Tabs { left, tabs, right } => {
+            let side = || div().flex_1().flex().gap(px(5.)).items_center();
+            bar.child(side().child(mark).child(name).children(left))
+                .child(tabs)
+                .child(side().justify_end().children(right).child(close))
+        }
+    };
     let toast = s.core().toast.as_ref().map(|x| {
         let k = glide_from(
             key(("toast", x.id)),

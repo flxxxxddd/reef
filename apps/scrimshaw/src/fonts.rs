@@ -565,9 +565,9 @@ impl Render for Fonts {
             }))
             .child(top)
             .child(div().flex_1().min_h_0().child(main));
-        let head = vec![
-            space(),
-            tabs(
+        let head = Header::Tabs {
+            left: vec![],
+            tabs: tabs(
                 "kind",
                 &["all", "cyrillic", "even", "mine"],
                 self.kind,
@@ -580,19 +580,19 @@ impl Render for Fonts {
                     s.new = None;
                     s.scroll.scroll_to_item(0, ScrollStrategy::Top)
                 },
-            )
-            .into_any_element(),
-            space(),
-            div()
-                .w(px(190.))
-                .child(
-                    field(&t)
-                        .h(px(34.))
-                        .child(icon("search", 15., t.muted))
-                        .child(self.find.clone()),
-                )
-                .into_any_element(),
-        ];
+            ),
+            right: vec![
+                div()
+                    .w(px(190.))
+                    .child(
+                        field(&t)
+                            .h(px(34.))
+                            .child(icon("search", 15., t.muted))
+                            .child(self.find.clone()),
+                    )
+                    .into_any_element(),
+            ],
+        };
         frame(self, Self::TITLE, head, body, window, &t, cx)
     }
 }

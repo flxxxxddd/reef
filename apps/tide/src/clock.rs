@@ -1000,9 +1000,9 @@ impl Render for Clock {
             2 => self.timer_view(&t, cx),
             _ => self.watch_view(&t, cx),
         };
-        let head = vec![
-            space(),
-            tabs(
+        let head = Header::Tabs {
+            left: vec![],
+            tabs: tabs(
                 "tab",
                 &["clock", "alarms", "timer", "stopwatch"],
                 self.tab,
@@ -1010,10 +1010,9 @@ impl Render for Clock {
                 &t,
                 cx,
                 |s, i, _, _| s.tab = i,
-            )
-            .into_any_element(),
-            space(),
-        ];
+            ),
+            right: vec![],
+        };
         frame(self, Self::TITLE, head, body, window, &t, cx)
     }
 }

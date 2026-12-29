@@ -18,7 +18,7 @@ use gpui::prelude::*;
 use gpui::*;
 use serde_json::Value;
 
-#[derive(Debug, Default, Clone)]
+#[derive(Debug, Default)]
 pub struct Node {
     pub name: String,
     pub size: u64,
@@ -76,8 +76,8 @@ fn walk(dir: &Path, l: &Look) -> Node {
             return me;
         }
         let Ok(m) = e.metadata() else { continue };
-        let p = e.path();
         if m.is_dir() {
+            let p = e.path();
             if !l.skip.contains(&p) {
                 dirs.push(p)
             }
@@ -117,6 +117,9 @@ fn walk(dir: &Path, l: &Look) -> Node {
         let mut hands = vec![];
         let mut done = vec![];
         for d in dirs {
+            if l.stop.load(Relaxed) {
+                break;
+            }
             if l.busy.load(Relaxed) < 8 {
                 l.busy.fetch_add(1, Relaxed);
                 hands.push(s.spawn(move || {
@@ -242,7 +245,8 @@ pub struct Disks {
     core: Core<Disks>,
     tab: usize,
     root: PathBuf,
-    tree: Option<Arc<Node>>,
+    tree: Option<Node>,
+    builds: Vec<(PathBuf, u64, &'static str)>,
     at: Vec<String>,
     look: Arc<Look>,
     reading: bool,
@@ -315,6 +319,7 @@ impl Disks {
             tab: 0,
             root: at.filter(|p| p.is_dir()).unwrap_or_else(home),
             tree: None,
+            builds: Vec::new(),
             at: vec![],
             look: Arc::default(),
             reading: false,
@@ -338,6 +343,9 @@ impl Disks {
         });
         self.look = l.clone();
         self.reading = true;
+        let previous = self.tree.take();
+        self.builds.clear();
+        let progress = l.clone();
         let root = self.root.clone();
         cx.spawn(async move |this, cx| {
             loop {
@@ -346,8 +354,13 @@ impl Disks {
                     .await;
                 if !this
                     .update(cx, |s, cx| {
-                        cx.notify();
-                        s.reading
+                        if !s.reading || !Arc::ptr_eq(&s.look, &progress) {
+                            return false;
+                        }
+                        if s.tab == 0 {
+                            cx.notify();
+                        }
+                        true
                     })
                     .unwrap_or(false)
                 {
@@ -359,13 +372,21 @@ impl Disks {
         later(
             cx,
             move || {
+                // Drop the previous tree and inspect build folders off the UI thread.
+                drop(previous);
                 let n = weigh(&root, &l);
-                (n, l)
+                let mut builds = Vec::new();
+                if !l.stop.load(Relaxed) {
+                    made(&n, &root, &mut builds);
+                    builds.sort_by_key(|x| std::cmp::Reverse(x.1));
+                }
+                (n, builds, l)
             },
-            |s, (n, l), _| {
+            |s, (n, builds, l), _| {
                 if Arc::ptr_eq(&s.look, &l) {
                     s.reading = false;
-                    s.tree = Some(Arc::new(n))
+                    s.builds = builds;
+                    s.tree = Some(n)
                 }
             },
         );
@@ -457,7 +478,7 @@ impl Disks {
     }
 
     fn here(&self) -> Option<&Node> {
-        let mut n: &Node = self.tree.as_deref()?;
+        let mut n: &Node = self.tree.as_ref()?;
         for x in &self.at {
             n = n.kids.iter().find(|k| &k.name == x)?
         }
@@ -492,7 +513,14 @@ impl Disks {
             (b, f)
         }
         if !way.is_empty() {
-            cut(Arc::make_mut(t), &way);
+            let (bytes, _) = cut(t, &way);
+            self.builds.retain(|(dir, _, _)| !dir.starts_with(p));
+            for (dir, size, _) in &mut self.builds {
+                if p.starts_with(dir) {
+                    *size = size.saturating_sub(bytes);
+                }
+            }
+            self.builds.sort_by_key(|x| std::cmp::Reverse(x.1));
         }
     }
 
@@ -941,17 +969,11 @@ impl Disks {
                 .into_any_element();
         }
         let path = self.path();
-        let Some(n) = self.here().cloned() else {
+        let Some(n) = self.here() else {
             self.at.clear();
             return div().into_any_element();
         };
-        let shown: Vec<Node> = n
-            .kids
-            .iter()
-            .filter(|k| k.size > 0)
-            .take(48)
-            .cloned()
-            .collect();
+        let shown: Vec<&Node> = n.kids.iter().filter(|k| k.size > 0).take(48).collect();
         let rest = n.size.saturating_sub(shown.iter().map(|k| k.size).sum());
         let hue = |i: usize, k: &Node| {
             if k.dir {
@@ -1210,7 +1232,6 @@ impl Disks {
                                 if s.root != p {
                                     s.root = p.clone();
                                     s.at.clear();
-                                    s.tree = None;
                                     s.scan(cx)
                                 }
                             }),
@@ -1367,27 +1388,22 @@ impl Disks {
                     .into_any_element(),
             ))
         }
-        let mut found = vec![];
-        let mut caches: Vec<(PathBuf, u64, &'static str)> = vec![];
-        if let Some(n) = self.tree.clone() {
-            made(&n, &self.root, &mut found);
-            if let Some(k) = n.kids.iter().find(|k| k.name == ".cache") {
-                caches = k
-                    .kids
-                    .iter()
-                    .filter(|x| x.dir && x.size > 30 << 20)
-                    .map(|x| {
-                        (
-                            self.root.join(".cache").join(&x.name),
-                            x.size,
-                            "cache of a program",
-                        )
-                    })
-                    .collect()
-            }
-        }
-        found.sort_by_key(|x| std::cmp::Reverse(x.1));
-        let list = |title: &str, v: Vec<(PathBuf, u64, &'static str)>, cx: &mut Context<Self>| {
+        let caches: Vec<_> = self
+            .tree
+            .as_ref()
+            .and_then(|n| n.kids.iter().find(|k| k.name == ".cache"))
+            .into_iter()
+            .flat_map(|k| &k.kids)
+            .filter(|x| x.dir && x.size > 30 << 20)
+            .map(|x| {
+                (
+                    self.root.join(".cache").join(&x.name),
+                    x.size,
+                    "cache of a program",
+                )
+            })
+            .collect();
+        let list = |title: &str, v: &[(PathBuf, u64, &'static str)], cx: &mut Context<Self>| {
             let sum: u64 = v.iter().map(|x| x.1).sum();
             (!v.is_empty()).then(|| {
                 div()
@@ -1403,39 +1419,36 @@ impl Disks {
                             .child(label(title, t).text_color(t.accent))
                             .child(label(&size_text(sum), t)),
                     )
-                    .child(
-                        card(t)
-                            .flex()
-                            .flex_col()
-                            .children(v.into_iter().take(30).map(|(p, n, why)| {
-                                let q = p.clone();
-                                line(
-                                    "folder",
-                                    tilde(&p),
-                                    why.into(),
-                                    size_text(n),
-                                    button(
-                                        SharedString::from(format!("wipe-{}", p.display())),
-                                        "delete",
-                                        false,
-                                        false,
-                                        t,
-                                    )
-                                    .when(!free, |d| d.opacity(0.4))
-                                    .on_click(cx.listener(move |s, _, _, cx| {
-                                        if s.busy.is_none() {
-                                            s.wipe(q.clone(), cx)
-                                        }
-                                    }))
-                                    .into_any_element(),
+                    .child(card(t).flex().flex_col().children(v.iter().take(30).map(
+                        |(p, n, why)| {
+                            let q = p.clone();
+                            line(
+                                "folder",
+                                tilde(p),
+                                (*why).into(),
+                                size_text(*n),
+                                button(
+                                    SharedString::from(format!("wipe-{}", p.display())),
+                                    "delete",
+                                    false,
+                                    false,
+                                    t,
                                 )
-                            })),
-                    )
+                                .when(!free, |d| d.opacity(0.4))
+                                .on_click(cx.listener(move |s, _, _, cx| {
+                                    if s.busy.is_none() {
+                                        s.wipe(q.clone(), cx)
+                                    }
+                                }))
+                                .into_any_element(),
+                            )
+                        },
+                    )))
             })
         };
         let (a, b) = (
-            list("made by builds", found, cx),
-            list("caches of programs", caches, cx),
+            list("made by builds", &self.builds, cx),
+            list("caches of programs", &caches, cx),
         );
         div()
             .id("clean")
@@ -1509,7 +1522,6 @@ impl Disks {
                                 move |s, _, _, cx| {
                                     s.root = a2.clone().into();
                                     s.at.clear();
-                                    s.tree = None;
                                     s.tab = 0;
                                     s.scan(cx)
                                 },
@@ -1918,9 +1930,9 @@ impl Render for Disks {
             2 => self.disk_view(&t, cx),
             _ => self.snap_view(&t, cx),
         };
-        let head = vec![
-            space(),
-            tabs(
+        let head = Header::Tabs {
+            left: vec![],
+            tabs: tabs(
                 "tab",
                 &["space", "clean", "disks", "snapshots"],
                 self.tab,
@@ -1928,19 +1940,18 @@ impl Render for Disks {
                 &t,
                 cx,
                 |s, i, _, cx| s.go(i, cx),
-            )
-            .into_any_element(),
-            space(),
-            div()
-                .w(px(130.))
-                .flex()
-                .justify_end()
-                .children(self.busy.clone().map(|b| soft(format!("{b}…"), &t)))
-                .into_any_element(),
-            round("again", "refresh", 34., false, &t)
-                .on_click(cx.listener(|s, _, _, cx| s.again(cx)))
-                .into_any_element(),
-        ];
+            ),
+            right: vec![
+                div()
+                    .min_w_0()
+                    .overflow_hidden()
+                    .children(self.busy.clone().map(|b| soft(format!("{b}…"), &t)))
+                    .into_any_element(),
+                round("again", "refresh", 34., false, &t)
+                    .on_click(cx.listener(|s, _, _, cx| s.again(cx)))
+                    .into_any_element(),
+            ],
+        };
         let form = self.form_view(&t, cx);
         frame(
             self,

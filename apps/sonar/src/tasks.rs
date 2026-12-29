@@ -1213,9 +1213,9 @@ impl Render for Tasks {
                     &t,
                 ))
         });
-        let head = vec![
-            space(),
-            tabs(
+        let head = Header::Tabs {
+            left: vec![],
+            tabs: tabs(
                 "tab",
                 &["programs", "load", "autostart", "services"],
                 self.tab,
@@ -1223,20 +1223,20 @@ impl Render for Tasks {
                 &t,
                 cx,
                 |s, i, _, cx| s.go(i, cx),
-            )
-            .into_any_element(),
-            space(),
-            div()
-                .w(px(170.))
-                .when(self.tab == 1, |d| d.opacity(0.))
-                .child(
-                    field(&t)
-                        .h(px(34.))
-                        .child(icon("search", 15., t.muted))
-                        .child(self.find.clone()),
-                )
-                .into_any_element(),
-        ];
+            ),
+            right: vec![
+                div()
+                    .w(px(170.))
+                    .when(self.tab == 1, |d| d.opacity(0.))
+                    .child(
+                        field(&t)
+                            .h(px(34.))
+                            .child(icon("search", 15., t.muted))
+                            .child(self.find.clone()),
+                    )
+                    .into_any_element(),
+            ],
+        };
         frame(
             self,
             Self::TITLE,

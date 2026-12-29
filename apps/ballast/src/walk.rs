@@ -25,6 +25,10 @@ fn disks(cx: &mut TestAppContext) {
     until(cx, &f, "the sizes", |f| f.known().is_some());
     let mb = f.read_with(cx, |f, _| f.known().unwrap() >> 20);
     assert!((35..37).contains(&mb), "{mb}");
+    let first = cx.debug_bounds("tab-0").unwrap();
+    let last = cx.debug_bounds("tab-3").unwrap();
+    let center = (f32::from(first.left()) + f32::from(last.right())) / 2.;
+    assert!((center - 550.).abs() <= 1., "tab center: {center}");
     // code is the largest, big the second
     press(cx, "size-1");
     assert_eq!(f.read_with(cx, |f, _| f.where_now()), d.join("big"));
