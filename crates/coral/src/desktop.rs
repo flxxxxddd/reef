@@ -66,6 +66,27 @@ pub fn show(p: &Path) -> Result<(), String> {
     )
 }
 
+/// brings the window of a program of ours to the front, where the desktop lets others say so; elsewhere it stays where it is
+pub fn front(app: &str) {
+    let v: serde_json::Value = told_by("niri", &["msg", "--json", "windows"], "")
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .unwrap_or_default();
+    let id = crate::app::id(app);
+    if let Some(n) = v
+        .as_array()
+        .and_then(|v| v.iter().find(|w| w["app_id"] == id.as_str()))
+        .and_then(|w| w["id"].as_u64())
+    {
+        told_by(
+            "niri",
+            &["msg", "action", "focus-window", "--id", &n.to_string()],
+            "",
+        )
+        .ok();
+    }
+}
+
 pub const TERMINALS: [&str; 8] = [
     "ghostty",
     "kitty",

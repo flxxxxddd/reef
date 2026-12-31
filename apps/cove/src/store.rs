@@ -7,6 +7,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use anchor::Updates;
+use coral::app;
 use coral::desktop::{in_terminal, which};
 use coral::input::{Input, InputEvent};
 use coral::kit::*;
@@ -173,41 +174,13 @@ pub fn want(args: &[String]) -> Want {
     w
 }
 
-fn door() -> Option<PathBuf> {
-    std::env::var_os("XDG_RUNTIME_DIR").map(|d| PathBuf::from(d).join("reef-cove.sock"))
-}
-
 /// one window for all: when it is open already it takes the wish and comes to the front
 pub fn elsewhere(args: &[String]) -> bool {
-    use std::io::Write;
-    let Some(mut s) = door().and_then(|d| std::os::unix::net::UnixStream::connect(d).ok()) else {
-        return false;
-    };
-    if s.write_all(serde_json::to_string(args).unwrap_or_default().as_bytes())
-        .is_err()
-    {
-        return false;
+    let there = app::elsewhere("cove", args);
+    if there {
+        coral::desktop::front("cove")
     }
-    let v: Value = told_by("niri", &["msg", "--json", "windows"], "")
-        .ok()
-        .and_then(|t| serde_json::from_str(&t).ok())
-        .unwrap_or_default();
-    if let Some(id) = v
-        .as_array()
-        .and_then(|v| {
-            v.iter()
-                .find(|w| w["app_id"] == coral::app::id("cove").as_str())
-        })
-        .and_then(|w| w["id"].as_u64())
-    {
-        told_by(
-            "niri",
-            &["msg", "action", "focus-window", "--id", &id.to_string()],
-            "",
-        )
-        .ok();
-    }
-    true
+    there
 }
 
 /// the programs of appstream: package → name, words, picture, kinds
@@ -720,28 +693,12 @@ impl Store {
 
     /// wishes of later starts, and the list of updates, which the hub writes too
     fn listen(&mut self, cx: &mut Context<Self>) {
-        let (tx, rx) = async_channel::unbounded::<Want>();
-        if let Some(d) = door() {
-            std::fs::remove_file(&d).ok();
-            if let Ok(l) = std::os::unix::net::UnixListener::bind(&d) {
-                std::thread::spawn(move || {
-                    for mut s in l.incoming().flatten() {
-                        s.set_read_timeout(Some(Duration::from_secs(1))).ok();
-                        let mut t = String::new();
-                        if std::io::Read::read_to_string(&mut s, &mut t).is_ok()
-                            && let Ok(a) = serde_json::from_str::<Vec<String>>(&t)
-                        {
-                            tx.send_blocking(want(&a)).ok();
-                        }
-                    }
-                });
-            }
-        }
+        let rx = app::listen("cove");
         cx.spawn(async move |this, cx| {
-            while let Ok(w) = rx.recv().await {
+            while let Ok(a) = rx.recv().await {
                 if this
                     .update(cx, |s, cx| {
-                        s.take(w, cx);
+                        s.take(want(&a), cx);
                         cx.notify()
                     })
                     .is_err()
