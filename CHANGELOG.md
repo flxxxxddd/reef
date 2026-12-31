@@ -5,12 +5,17 @@ The format is that of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-31
+
 The first version of Reef. The programs were a part of the author's dotfiles before; here they are on their own.
 
 ### Added
 
-- Twelve programs: Burrow (files), Pearl (photos), Siren (player), Logbook (books), Ballast (disks), Sonar (system
-  monitor), Cove (software), Inkling (notes), Abacus (calculator), Tide (clock), Periscope (camera) and Scrimshaw (fonts).
+- Thirteen programs: Burrow (files), Pearl (photos), Siren (player), Logbook (books), Ballast (disks), Sonar (system
+  monitor), Cove (software), Inkling (notes), Abacus (calculator), Tide (clock), Periscope (camera), Scrimshaw (fonts)
+  and Cuttle (colour picker).
+- Cuttle takes the colour of any dot of the screen under a magnifying glass, writes it in twelve ways, keeps palettes and
+  checks contrast by WCAG. `reef-cuttle --copy` picks without a window, for a key of the compositor.
 - Inkling has links between notes, a graph, tags, plugins, and keeps notes in step with other machines by git.
 - Two libraries: `coral` for what all of them share, `anchor` for those that manage the system.
 - Light and dark colours of their own that follow the desktop, and `~/.config/reef/theme.json` to change them.
@@ -29,3 +34,6 @@ For those who used the programs before Reef:
 - Cove works with `yay` as well as `paru`, and on systems that have flatpak but no pacman.
 - Siren takes subtitles in the language of the system, then English. Copied settings keep Russian first.
 - The sample text of Scrimshaw is an English pangram; type your own to see other letters.
+
+[Unreleased]: https://github.com/flxxxxddd/reef/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/flxxxxddd/reef/releases/tag/v0.1.0
