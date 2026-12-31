@@ -34,6 +34,9 @@ serde_json = "1.0.157"
 syntect = { version = "5.3.0", default-features = false, features = ["default-fancy"] }
 two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
 unicode-segmentation = "1.14.0"
+uuid = { version = "1.30.0", features = ["v5"] }
+wayland-client = "0.31.15"
+wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
 wl-clipboard-rs = "0.9.5"
 xattr = "1.7.0"
 zbus = "6"

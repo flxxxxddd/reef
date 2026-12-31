@@ -2,7 +2,7 @@
 pkgname=reef-apps-git
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Twelve small desktop programs for Wayland: files, photos, player, books, notes and more'
+pkgdesc='Thirteen small desktop programs for Wayland: files, photos, player, books, notes and more'
 arch=(x86_64 aarch64)
 url='https://github.com/flxxxxddd/reef'
 license=('MIT OR Apache-2.0')
@@ -20,7 +20,7 @@ optdepends=(
     'exiv2: what the camera wrote down'
     'udisks2: disks in Burrow and Ballast'
     'gvfs: servers and phones in Burrow'
-    'wl-clipboard: copying files and pictures'
+    'wl-clipboard: copying files, pictures and colours'
     'python: Ballast and Sonar'
     'libqalculate: Abacus'
     'expac: Cove'
@@ -29,7 +29,7 @@ optdepends=(
     'paru: the AUR in Cove'
     'git: other machines and earlier versions in Inkling'
     'yt-dlp: addresses in Siren'
-    'xdg-desktop-portal: open and save dialogs by Burrow'
+    'xdg-desktop-portal: open and save dialogs by Burrow, picking colours in Cuttle on GNOME and Plasma'
 )
 # cargo strips the programs itself, and its own link-time optimisation does not go with that of makepkg
 options=(!lto !debug)

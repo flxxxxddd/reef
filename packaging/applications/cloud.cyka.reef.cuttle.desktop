@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Cuttle
+GenericName=Color Picker
+GenericName[ru]=Пипетка
+Comment=Colours of the screen, palettes and contrast
+Comment[ru]=Цвета с экрана, палитры и контраст
+Exec=reef-cuttle
+Icon=cloud.cyka.reef.cuttle
+Categories=Graphics;
+Keywords=color;colour;eyedropper;hex;palette;contrast;цвет;пипетка;палитра;контраст;
+StartupNotify=false
+StartupWMClass=cloud.cyka.reef.cuttle
+Actions=pick;
+
+[Desktop Action pick]
+Name=Pick a colour
+Name[ru]=Взять цвет
+Exec=reef-cuttle --pick
