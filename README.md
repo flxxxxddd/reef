@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="Reef" width="820">
 
-**Twelve small desktop programs for Wayland that belong together.**<br>
+**Thirteen small desktop programs for Wayland that belong together.**<br>
 Files, photos, films, books, notes and the rest, in Rust and [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui).
 
 [Programs](#programs) · [Install](#install) · [Documentation](#documentation) · [Status](#status) · [License](#license)
@@ -28,6 +28,7 @@ desktop, and one small file changes the colours of all of them. None of them nee
 | <img src="packaging/icons/cloud.cyka.reef.tide.svg" width="36" alt=""> | [**Tide**](apps/tide) | Clock | cities, alarms, a timer and a stopwatch |
 | <img src="packaging/icons/cloud.cyka.reef.periscope.svg" width="36" alt=""> | [**Periscope**](apps/periscope) | Camera | pictures and films |
 | <img src="packaging/icons/cloud.cyka.reef.scrimshaw.svg" width="36" alt=""> | [**Scrimshaw**](apps/scrimshaw) | Fonts | look at fonts, install and remove them |
+| <img src="packaging/icons/cloud.cyka.reef.cuttle.svg" width="36" alt=""> | [**Cuttle**](apps/cuttle) | Colour picker | any dot of the screen, palettes and contrast |
 
 ## Screenshots
 
@@ -36,6 +37,8 @@ desktop, and one small file changes the colours of all of them. None of them nee
 | ![Burrow, the file manager](assets/screenshots/burrow.png) | ![Pearl, the photo viewer](assets/screenshots/pearl.png) |
 | **Siren** | **Logbook** |
 | ![Siren, the player](assets/screenshots/siren.png) | ![Logbook, the reader](assets/screenshots/logbook.png) |
+| **Cuttle** | **Cuttle, picking** |
+| ![Cuttle, the colour picker](assets/screenshots/cuttle.png) | ![Cuttle with its magnifying glass](assets/screenshots/cuttle-picking.png) |
 
 <div align="center">
 <img src="assets/screenshots/inkling.png" alt="Inkling, the notes" height="300">
@@ -83,7 +86,7 @@ It takes Rust 1.95 or newer.
 
 ## Status
 
-Version 0.1, before the first release. The programs are in daily use on one Arch-based machine with
+Version 0.1, the first release. The programs are in daily use on one Arch-based machine with
 [niri](https://github.com/YaLTeR/niri); other compositors and distributions are little tested. Settings and file formats
 may still change, and the changelog will say so.
 

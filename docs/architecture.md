@@ -1,6 +1,6 @@
 # Architecture
 
-Reef is one Cargo workspace: two libraries and twelve programs. A program never depends on another program.
+Reef is one Cargo workspace: two libraries and thirteen programs. A program never depends on another program.
 
 ```mermaid
 flowchart BT
@@ -22,6 +22,7 @@ flowchart BT
         tide
         periscope
         scrimshaw
+        cuttle
     end
     subgraph system["the same, and they manage the system"]
         ballast
@@ -53,7 +54,7 @@ docs               you are here
 
 | Module | What is in it |
 |:--|:--|
-| `app` | how a program starts: one window that remembers its size, its id, `--help` and `--version` |
+| `app` | how a program starts: one window that remembers its size, its id, `--help` and `--version`; one window for all starts, when a program wants that |
 | `win` | the common window: head, messages, questions, menu, keys |
 | `kit` | pieces to draw with: buttons, rows, switches, icons |
 | `input`, `area` | one line of text, and many lines with markdown |
@@ -110,8 +111,11 @@ Burrow, Pearl and Siren came first and draw their own frame. They are larger, so
 | `cloud.cyka.reef.Siren` | Siren | a second file goes to the player that runs |
 | `org.mpris.MediaPlayer2.reef_siren` | Siren | media keys and the media controls of the desktop |
 
-Cove uses a socket, `reef-cove.sock` in `XDG_RUNTIME_DIR`, for the same purpose. The other programs open a new window
-each time.
+Cove and Cuttle use a socket, `reef-cove.sock` and `reef-cuttle.sock` in `XDG_RUNTIME_DIR`, for the same purpose
+(`app::elsewhere` and `app::listen` of coral). The other programs open a new window each time.
+
+Cuttle copies the screen by `wlr-screencopy` and lays its magnifying glass over it by `wlr-layer-shell`. Where the
+compositor has neither, it calls `PickColor` of `org.freedesktop.portal.Screenshot`.
 
 The app id of a window is `cloud.cyka.reef.NAME`, the same as the name of its menu entry and icon.
 
@@ -141,3 +145,4 @@ They are for tests and debugging:
 | `REEF_ONE_TRASH` | only the trash of the home folder, not those of other disks |
 | `REEF_CAMERA` | what ffmpeg reads instead of a camera |
 | `REEF_STORAGE_ONLY` | the only device that Ballast may see |
+| `REEF_PICK` | `portal`: Cuttle lets the desktop pick, also where it could do it itself |

@@ -24,6 +24,7 @@ To run, each program looks for the tools below. When one is missing, only what d
 | Tide | `systemd`, which keeps alarms and timers | `pw-play` or `paplay` for the sound |
 | Periscope | `ffmpeg` | |
 | Scrimshaw | `fontconfig` | |
+| Cuttle | a compositor with `wlr-screencopy` and `wlr-layer-shell`, or `xdg-desktop-portal` | `wl-clipboard` for `--copy` |
 
 On Arch Linux:
 
@@ -46,7 +47,7 @@ just install
 Without `just`: `cargo build --release --locked && scripts/install.sh install`.
 
 It goes into `~/.local`, needs no root and changes no defaults. `~/.local/bin` has to be in `PATH`. The release build
-uses link-time optimisation for twelve programs, so it takes a while and wants a few gigabytes of memory.
+uses link-time optimisation for thirteen programs, so it takes a while and wants a few gigabytes of memory.
 
 One program alone: `cargo build --release --locked -p reef-tide`, then take `target/release/reef-tide`.
 
